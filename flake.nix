@@ -18,8 +18,7 @@
         {
           default = pkgs.mkShell {
             packages = [
-              pkgs.ruby_3_4
-              pkgs.bundler
+              pkgs.ruby_3_4 # ships a matching `bundle` (don't add pkgs.bundler — version clash)
               pkgs.libyaml
               pkgs.gnumake
             ];
