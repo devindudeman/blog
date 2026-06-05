@@ -1,18 +1,11 @@
 {
   inputs = {
-    nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
-    devenv.url = "github:cachix/devenv/v2.0.2";
-    devenv.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
-    inputs@{
-      nixpkgs,
-      devenv,
-      systems,
-      ...
-    }:
+    { nixpkgs, systems, ... }:
     let
       forEachSystem = nixpkgs.lib.genAttrs (import systems);
     in
@@ -23,9 +16,25 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         {
-          default = devenv.lib.mkShell {
-            inherit inputs pkgs;
-            modules = [ ./devenv.nix ];
+          default = pkgs.mkShell {
+            packages = [
+              pkgs.ruby_3_4
+              pkgs.bundler
+              pkgs.libyaml
+              pkgs.gnumake
+            ];
+
+            env = {
+              BUNDLE_PATH = ".bundle";
+              BUNDLE_JOBS = "4";
+              BUNDLE_RETRY = "3";
+            };
+
+            shellHook = ''
+              echo "Ruby: $(ruby --version)"
+              echo "Bundler: $(bundle --version)"
+              echo "Run 'make setup' once, then 'make serve'."
+            '';
           };
         }
       );
