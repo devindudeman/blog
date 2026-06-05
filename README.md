@@ -2,25 +2,27 @@
 
 Personal blog built with Jekyll and deployed with GitHub Pages.
 
-## Reproducible Dev Environment (Nix + devenv)
+## Reproducible Dev Environment (Nix)
 
-If you use Nix, this repo includes a pinned dev shell:
+If you use Nix, this repo includes a pinned dev shell (a plain `mkShell` with
+Ruby, Bundler, and the system dependencies):
 
 ```bash
 nix develop --no-pure-eval
-devenv run setup
-devenv run serve
+make setup   # bundle install (run once)
+make serve   # jekyll serve --livereload
 ```
 
 Optional with `direnv`:
 
 ```bash
 direnv allow
-devenv run setup
-devenv run serve
+make setup
+make serve
 ```
 
-Note: `devenv` with flakes needs `--no-pure-eval` when using `nix develop` directly.
+Note: the shell uses `--no-pure-eval` so `direnv`/`nix develop` can read the
+working tree.
 
 ## Local Development
 
