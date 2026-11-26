@@ -1,6 +1,6 @@
 ---
 title: "Recording an ECG on GrapheneOS with a $90 chest strap"
-description: "Two straps, no vendor clouds: how I got a year's worth of health data onto my own phone, and what it took to teach Gadgetbridge to record the Polar H10's ECG."
+description: "Two straps, no vendor clouds: how I got months of health data onto my own phone, and what it took to teach Gadgetbridge to record the Polar H10's ECG."
 ---
 
 I like wearing a watch. An actual watch, not a screen I have to charge every night. That rules out most of the health-tracking market for me before privacy even comes up, and privacy comes up fast: the standard deal is a sensor on your wrist, a vendor app in the middle, and your heart rate, sleep and location in someone else's database, with a CSV export if you ask nicely.
